@@ -51,7 +51,7 @@ system_rules = (
 )
 
 # Valid Gemini models with automatic fallback
-MODELS = ["gemini-2.5-flash", "gemini-2.5-pro"]
+MODELS = ["gemini-3.8-flash", "gemini-3-flash-preview"]
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -120,4 +120,3 @@ if prompt := st.chat_input(f"Ask a {subject} question..."):
     else:
         st.warning(f"⏳ Servers are busy right now ({last_error}). Please try again in a few seconds!")
         st.session_state.messages.pop()
-
