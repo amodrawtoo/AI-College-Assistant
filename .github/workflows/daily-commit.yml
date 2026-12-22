@@ -1,0 +1,31 @@
+name: AI Assistant Scheduled Updates
+
+on:
+  schedule:
+    # Runs 3 times daily (IST -> UTC)
+    - cron: '30 3 * * *'   # 9:00 AM IST
+    - cron: '30 9 * * *'   # 3:00 PM IST
+    - cron: '30 15 * * *'  # 9:00 PM IST
+  workflow_dispatch: # Allows manual testing from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  scheduled-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update study log
+        run: |
+          echo "Assistant check-in: $(date -u)" >> assistant_log.txt
+
+      - name: Commit and push changes
+        run: |
+          git config --local user.name "amodrawtoo"
+          git config --local user.email "amodrawtoo@gmail.com"
+          git add assistant_log.txt
+          git commit -m "chore: scheduled assistant log update"
+          git push
